@@ -1,9 +1,9 @@
-import csv
+﻿import csv
 import os
 from flask import Flask, request, render_template_string, redirect, url_for
 
 app = Flask(__name__)
-app.config["CSV_FILE"] = "contacts.csv"
+app.config["CSV_FILE"] = os.environ.get("CSV_FILE", "contacts.csv")
 FIELDNAMES = ["id", "nom", "prenom", "telephone", "email"]
 
 HTML_TEMPLATE = """
@@ -25,12 +25,12 @@ HTML_TEMPLATE = """
     </style>
 </head>
 <body>
-    <h1>📒 Annuaire de Contacts</h1>
+    <h1>ðŸ“’ Annuaire de Contacts</h1>
 
     <form action="/ajouter" method="POST">
         <input type="text" name="nom" placeholder="Nom" required>
-        <input type="text" name="prenom" placeholder="Prénom" required>
-        <input type="tel" name="telephone" placeholder="Téléphone" required>
+        <input type="text" name="prenom" placeholder="PrÃ©nom" required>
+        <input type="tel" name="telephone" placeholder="TÃ©lÃ©phone" required>
         <input type="email" name="email" placeholder="Email" required>
         <button type="submit">Ajouter</button>
     </form>
@@ -39,8 +39,8 @@ HTML_TEMPLATE = """
         <thead>
             <tr>
                 <th>Nom</th>
-                <th>Prénom</th>
-                <th>Téléphone</th>
+                <th>PrÃ©nom</th>
+                <th>TÃ©lÃ©phone</th>
                 <th>Email</th>
                 <th>Action</th>
             </tr>
@@ -120,3 +120,5 @@ def supprimer_contact(contact_id):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
+
